@@ -1,0 +1,283 @@
+/* ===========================
+   Main Layout
+=========================== */
+
+.chat-layout {
+  border: 1px solid #f5f0f0;
+  height: 90vh;
+  display: flex;
+  flex-direction: column;
+  background: #f5f7fb;
+}
+
+/* ===========================
+   Header
+=========================== */
+
+.chat-header {
+  height: 72px;
+  background: #ffffff;
+  border-bottom: 1px solid #e8e8e8;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 0 24px;
+
+  flex-shrink: 0;
+}
+
+.chat-header h4 {
+  margin-bottom: 0 !important;
+}
+
+/* ===========================
+   Chat Body
+=========================== */
+
+.chat-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  scroll-behavior: smooth;
+}
+
+/* nice scrollbar */
+
+.chat-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.chat-body::-webkit-scrollbar-thumb {
+  background: #d9d9d9;
+  border-radius: 20px;
+}
+
+.chat-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ===========================
+   Message Row
+=========================== */
+
+.message-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+
+  animation: fadeIn 0.25s ease;
+}
+
+.assistant-row {
+  justify-content: flex-start;
+}
+
+.user-row {
+  justify-content: flex-end;
+}
+
+/* ===========================
+   Avatars
+=========================== */
+
+.assistant-avatar {
+  background: #1677ff;
+  flex-shrink: 0;
+}
+
+.user-avatar {
+  background: #52c41a;
+  flex-shrink: 0;
+}
+
+/* ===========================
+   Message Bubble
+=========================== */
+
+.message-bubble {
+  max-width: 75%;
+
+  padding: 16px 20px;
+
+  border-radius: 18px;
+
+  line-height: 1.7;
+
+  word-break: break-word;
+
+  transition: all .25s ease;
+}
+
+.message-bubble:hover {
+  transform: translateY(-2px);
+}
+
+/* Assistant */
+
+.assistant-bubble {
+  background: #ffffff;
+
+  border: 1px solid #ececec;
+
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .05);
+
+  color: #222;
+}
+
+/* User */
+
+.user-bubble {
+  background: #1677ff;
+
+  color: white;
+
+  box-shadow: 0 6px 20px rgba(22, 119, 255, .25);
+}
+
+/* ===========================
+   Markdown
+=========================== */
+
+.assistant-bubble h1,
+.assistant-bubble h2,
+.assistant-bubble h3 {
+  margin-top: 0;
+}
+
+.assistant-bubble p {
+  margin-bottom: 14px;
+}
+
+.assistant-bubble ul {
+  padding-left: 20px;
+}
+
+.assistant-bubble li {
+  margin-bottom: 6px;
+}
+
+.assistant-bubble code {
+  background: #333;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.assistant-bubble pre {
+  border-radius: 12px;
+}
+
+/* ===========================
+   Thinking
+=========================== */
+
+.thinking {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.thinking-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  background: white;
+
+  border-radius: 14px;
+
+  padding: 14px 18px;
+
+  border: 1px solid #ececec;
+}
+
+/* ===========================
+   Footer
+=========================== */
+
+.chat-footer {
+  background: white;
+
+  border-top: 1px solid #ececec;
+
+  padding: 10px 12px;
+
+  flex-shrink: 0;
+}
+
+/* ===========================
+   Input
+=========================== */
+
+.chat-input-container {
+  display: flex;
+  align-items: first baseline;
+  gap: 12px;
+  border-radius: 18px;
+}
+
+.input-text-area {
+    padding: 10px;
+}
+
+.chat-input-container textarea {
+  resize: none !important;
+
+  font-size: 15px;
+
+  padding: 4px 0 !important;
+}
+
+.chat-input-container textarea:focus {
+  box-shadow: none !important;
+}
+
+.chat-input-container button {
+  flex-shrink: 0;
+}
+
+/* ===========================
+   Animation
+=========================== */
+
+@keyframes fadeIn {
+
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+/* ===========================
+   Responsive
+=========================== */
+
+@media (max-width: 768px) {
+
+  .chat-header {
+    padding: 16px;
+  }
+
+  .chat-body {
+    padding: 16px;
+  }
+
+  .chat-footer {
+    padding: 16px;
+  }
+
+  .message-bubble {
+    max-width: 90%;
+  }
+
+}
